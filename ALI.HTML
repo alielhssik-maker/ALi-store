@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Season Optical - نظارات طبية وعدسات لاصقة</title>
+    <style>
+        /* Reset وتنسيقات أساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* الشريط العلوي */
+        .top-bar {
+            background-color: #1a365d;
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info span {
+            margin-left: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        
+        /* شريط التنقل */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #1a365d;
+        }
+        
+        .icons a {
+            margin-right: 15px;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #1a365d;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2d4a7c;
+        }
+        
+        /* قسم المميزات */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #1a365d;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: #1a365d;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* قسم المنتجات */
+        .products {
+            padding: 80px 0;
+            background-color: #f5f7fa;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #1a365d;
+            font-size: 18px;
+        }
+        
+        /* قسم العروض */
+        .offers {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .offers h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .offers p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #1a365d;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info, .social-links {
+                margin-bottom: 10px;
+            }
+        }
+
+
+.typewriter {
+  font-size: 28px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid white;
+  width: 0;
+  animation: typing 3s steps(25) forwards, blink .7s infinite ;
+}
+
+/* كتابة الحروف */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 28ch; }
+}
+
+/* وميض المؤشر */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span>هاتف 0925317485:</span>
+                <span>البريد الإلكتروني: alielhssik@gmail.com</span>
+            </div>
+            <div class="social-links">
+                <a href="#">فيسبوك</a>
+                <a href="#">إنستغرام</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="container">
+            <div class="logo">ALi store</div>
+            <ul class="nav-links">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">النظارات الطبية</a></li>
+                <li><a href="#">النظارات الشمسية</a></li>
+                <li><a href="#">العدسات اللاصقة</a></li>
+            </ul>
+            <div class="icons">
+                <a href="#">حساب</a>
+                <a href="#">سلة التسوق</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <div ><h1 class="typewriter">نظارات بجودة عالية لجميع الفصول</h1></div>
+            <p>اكتشف مجموعتنا الواسعة من النظارات الطبية والشمسية والعدسات اللاصقة بأفضل الأسعار</p>
+        </div>
+    </section>
+    
+    <!-- قسم المميزات -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختار ALi store؟</h2>
+                <p>نحن نقدم أفضل الخدمات والمنتجات لعملائنا الكرام</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👓</div>
+                    <h3>تشكيلة واسعة</h3>
+                    <p>نوفر مجموعة متنوعة من النظارات والعدسات المناسبة لجميع الأذواق والاحتياجات</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>جودة مضمونة</h3>
+                    <p>جميع منتجاتنا مصنوعة من أفضل المواد وتخضع لفحوصات الجودة الدقيقة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💲</div>
+                    <h3>أسعار منافسة</h3>
+                    <p>نقدم أفضل الأسعار مع عروض وتخفيضات مستمرة طوال العام</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>توصيل سريع</h3>
+                    <p>خدمة توصيل سريعة وآمنة لجميع أنحاء البلاد مع إمكانية الإرجاع خلال 30 يوم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم المنتجات -->
+    <section class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>منتجاتنا المميزة</h2>
+                <p>اكتشف أحدث تشكيلاتنا من النظارات والعدسات</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">صورة النظارات الطبية</div>
+                    <div class="product-info">
+                        <h3>نظارات طبية كلاسيكية</h3>
+                        <p>إطار أنيق ومتين مع عدسات مضادة للانعكاس</p>
+                        <div class="price">120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">صورة النظارات الشمسية</div>
+                    <div class="product-info">
+                        <h3>نظارات شمسية عصرية</h3>
+                        <p>حماية 100% من الأشعة فوق البنفسجية مع تصميم عصري</p>
+                        <div class="price">85.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">صورة العدسات اللاصقة</div>
+                    <div class="product-info">
+                        <h3>عدسات لاصقة شهرية</h3>
+                        <p>عدسات مريحة للاستخدام اليومي مع ترطيب متقدم</p>
+                        <div class="price">45.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">صورة نظارات أطفال</div>
+                    <div class="product-info">
+                        <h3>نظارات أطفال ملونة</h3>
+                        <p>إطارات متينة ومقاومة للكسر بألوان جذابة للأطفال</p>
+                        <div class="price">75.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم العروض -->
+    <section class="offers">
+        <div class="container">
+            <h2>خصم 30% على جميع النظارات الشمسية</h2>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ALi store</h3>
+                    <p>متجر متخصص في بيع النظارات الطبية والشمسية والعدسات اللاصقة  نقدم منتجات عالية الجودة وخدمة عملاء متميزة.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">منتجاتنا</a></li>
+                        <li><a href="#">عروض خاصة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">فحص النظر</a></li>
+                        <li><a href="#">تصميم النظارات</a></li>
+                        <li><a href="#">إصلاح النظارات</a></li>
+                        <li><a href="#">استشارات بصرية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li>الهاتف: 0925317485</li>
+                        <li>البريد الإلكتروني: alielhssik@gmail.com</li>
+                        <li>ساعات العمل: 9 ص - 9 م طوال الأسبوع</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
